@@ -1445,3 +1445,40 @@ body {
     padding: 0;
     margin: 0;
 }
+
+/* 登录后顶栏多出「上传归档」「退出管理」，防止文字被挤成竖排 */
+.brand,
+.blog-nav,
+.header-actions {
+    flex-shrink: 0;
+}
+.brand-text,
+.blog-nav a,
+.upload-btn,
+.login-header-btn,
+.logout-header-btn {
+    white-space: nowrap;
+}
+/* 宽屏登录后一行刚好差一点：收紧间距和左右留白，让它仍保持一行 */
+@media (min-width: 993px) {
+    .header-container {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 72px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        row-gap: 8px;
+    }
+    .header-container:has(#uploadBtn[style*="inline-flex"]) {
+        gap: 10px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+    .header-container:has(#uploadBtn[style*="inline-flex"]) .header-actions {
+        gap: 10px;
+    }
+    .header-container:has(#uploadBtn[style*="inline-flex"]) .blog-nav a {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
